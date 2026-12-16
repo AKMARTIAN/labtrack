@@ -49,7 +49,7 @@
 /*
  * Shared step blocks, used by several SOPs.
  *
- * beadCleanup(o) – the lab's Reaction Bead Cleanup (SOP FSD 75-GN-SM11), per sample:
+ * beadCleanup(o) – the lab's Reaction Bead Cleanup (SOP SM11), per sample:
  *   o.id        step id prefix            o.ratio    bead ratio (e.g. 1, 1.2)
  *   o.vol       µL being cleaned          o.what     what is being cleaned ("ligation reaction")
  *   o.tube      '0.2' or '1.5' (sets the ethanol wash volume: 190 or 400 µL)
@@ -82,7 +82,7 @@ function beadCleanup(o) {
 const NEB_UDI_WELLS = Array.from({ length: 96 }, (_, i) => 'ABCDEFGH'[i % 8] + (Math.floor(i / 8) + 1));
 
 /*
- * nbd(kit) – ONT Native Barcoding, lab SOP FSD 75-GN-SM07 (version of the ONT protocol dated 02/07/2025).
+ * nbd(kit) – ONT Native Barcoding, lab SOP SM07 (version of the ONT protocol dated 02/07/2025).
  * One SOP covers both kits; kit '24' or '96' sets the barcoding volumes, EDTA, barcodes and sample limit.
  */
 function nbd(kit) {
@@ -115,8 +115,8 @@ function nbd(kit) {
     name: `Native Barcoding Kit ${kit} V14`,
     short: 'NBD114.' + kit,
     kit: 'SQK-NBD114.' + kit,
-    vendor: 'Oxford Nanopore · SOP FSD 75-GN-SM07',
-    source: 'From the lab SOP FSD 75 - GN - SM07 (issue 1, 30-12-2025; ONT protocol version 02/07/2025). Loading is in the MinION/GridION loading SOP (SM14).',
+    vendor: 'Oxford Nanopore · SOP SM07',
+    source: 'From the lab SOP SM07 (issue 1, 30-12-2025; ONT protocol version 02/07/2025). Loading is in the MinION/GridION loading SOP (SM14).',
     maxSamples: k96 ? 96 : 24,
     barcodes: Array.from({ length: k96 ? 96 : 24 }, (_, i) => 'NB' + String(i + 1).padStart(2, '0')),
     choices,
@@ -275,8 +275,8 @@ window.BENCH_PROTOCOLS = [
     name: 'EZ1&2 DNA Extraction',
     short: 'SM01 EZ1&2',
     kit: 'EZ1&2 DNA Investigator Kit',
-    vendor: 'QIAGEN · SOP FSD 75-GN-SM01',
-    source: 'From the lab SOP FSD 75 - GN - SM01 (first issue, 30-12-2025) and the EZ1&2 DNA Investigator Kit Handbook.',
+    vendor: 'QIAGEN · SOP SM01',
+    source: 'From the lab SOP SM01 (first issue, 30-12-2025) and the EZ1&2 DNA Investigator Kit Handbook.',
     choices: [
       { key: 'sampleType', label: 'Sample', question: 'What are you extracting from?', default: 'blood',
         options: [
@@ -358,8 +358,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Bone Sampling and Lysis',
     short: 'SM02 Bone',
     kit: 'Bone / tooth powder lysis',
-    vendor: 'In-house · SOP FSD 75-GN-SM02',
-    source: 'From the lab SOP FSD 75 - GN - SM02 (first issue, 30-12-2025); Pinhasi et al. 2015 and Mattiangeli et al. 2023 (bleach protocol).',
+    vendor: 'In-house · SOP SM02',
+    source: 'From the lab SOP SM02 (first issue, 30-12-2025); Pinhasi et al. 2015 and Mattiangeli et al. 2023 (bleach protocol).',
     choices: [
       { key: 'element', label: 'Element', question: 'What are you sampling?', default: 'petrous',
         options: [
@@ -455,8 +455,8 @@ window.BENCH_PROTOCOLS = [
     name: 'NEBNext Ultra II DNA Library Prep',
     short: 'SM03 Ultra II',
     kit: 'NEBNext Ultra II DNA (half volume)',
-    vendor: 'NEB · SOP FSD 75-GN-SM03',
-    source: 'From the lab SOP FSD 75 - GN - SM03 (first issue, 30-12-2025), with bead clean-ups from SOP SM11. Adaptor and PCR-cycle tables from the SOP.',
+    vendor: 'NEB · SOP SM03',
+    source: 'From the lab SOP SM03 (first issue, 30-12-2025), with bead clean-ups from SOP SM11. Adaptor and PCR-cycle tables from the SOP.',
     barcodes: NEB_UDI_WELLS,
     barcodeLabel: 'Index well',
     maxSamples: 96,
@@ -573,8 +573,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Illumina Exome Library Prep',
     short: 'SM05 Exome lib',
     kit: 'Illumina DNA Prep with Exome 2.5 (pre-enrichment)',
-    vendor: 'Illumina · SOP FSD 75-GN-SM05',
-    source: 'From the lab SOP FSD 75 - GN - SM05 (30-12-2025). Continues in the Illumina 2.5 Exome Enrichment SOP (SM18).',
+    vendor: 'Illumina · SOP SM05',
+    source: 'From the lab SOP SM05 (30-12-2025). Continues in the Illumina 2.5 Exome Enrichment SOP (SM18).',
     barcodes: NEB_UDI_WELLS,
     barcodeLabel: 'Index well',
     maxSamples: 96,
@@ -717,8 +717,8 @@ window.BENCH_PROTOCOLS = [
     name: 'ONT Ligation Sequencing',
     short: 'SM06 LSK114',
     kit: 'SQK-LSK114',
-    vendor: 'Oxford Nanopore · SOP FSD 75-GN-SM06',
-    source: 'From the lab SOP FSD 75 - GN - SM06 (30-12-2025). Flow cell loading is in the MinION Loading SOP (SM14).',
+    vendor: 'Oxford Nanopore · SOP SM06',
+    source: 'From the lab SOP SM06 (30-12-2025). Flow cell loading is in the MinION Loading SOP (SM14).',
     choices: [
       { key: 'sizeGoal', label: 'Keeping', question: 'Which fragments do you want to keep?', default: 'long',
         options: [
@@ -829,8 +829,8 @@ window.BENCH_PROTOCOLS = [
     name: '16S Amplification',
     short: 'SM08 16S PCR',
     kit: 'LongAmp Taq 2X · 27F / 1492R',
-    vendor: 'NEB · SOP FSD 75-GN-SM08',
-    source: 'From the lab SOP FSD 75 - GN - SM08 (30-12-2025) and the NEB LongAmp Taq 2X Master Mix protocol. Full-length 16S rRNA gene, ~1.5 kb.',
+    vendor: 'NEB · SOP SM08',
+    source: 'From the lab SOP SM08 (30-12-2025) and the NEB LongAmp Taq 2X Master Mix protocol. Full-length 16S rRNA gene, ~1.5 kb.',
     params: [
       { key: 'overage', label: 'Extra master mix', unit: '%', value: 10, hint: 'the SOP table is exact (4 reactions = 4 × 14.5 µL); set 0 to match it' }
     ],
@@ -887,8 +887,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Qubit 1X dsDNA HS',
     short: 'SM09 Qubit',
     kit: 'Qubit 1X dsDNA HS Assay Kit',
-    vendor: 'Thermo Fisher · SOP FSD 75-GN-SM09',
-    source: 'From the lab SOP FSD 75 - GN - SM09 (30-12-2025) and the Qubit 1X dsDNA HS Assay Kits User Guide.',
+    vendor: 'Thermo Fisher · SOP SM09',
+    source: 'From the lab SOP SM09 (30-12-2025) and the Qubit 1X dsDNA HS Assay Kits User Guide.',
     choices: [
       { key: 'standards', label: 'Standards', question: 'When were the standards last run on the Qubit?', default: 'new',
         options: [
@@ -946,8 +946,8 @@ window.BENCH_PROTOCOLS = [
     name: 'TapeStation ScreenTape',
     short: 'SM10 TapeStation',
     kit: 'Genomic DNA / HS D1000 ScreenTape',
-    vendor: 'Agilent TapeStation 4150 · SOP FSD 75-GN-SM10',
-    source: 'From the lab SOP FSD 75 - GN - SM10 (30-12-2025) and the Agilent Genomic / HS D1000 ScreenTape quick guides.',
+    vendor: 'Agilent TapeStation 4150 · SOP SM10',
+    source: 'From the lab SOP SM10 (30-12-2025) and the Agilent Genomic / HS D1000 ScreenTape quick guides.',
     choices: [
       { key: 'assay', label: 'Assay', question: 'Which ScreenTape assay?', default: 'genomic',
         options: [
@@ -1017,8 +1017,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Reaction Bead Cleanup',
     short: 'SM11 Bead clean-up',
     kit: 'SPRIselect / AMPure XP / NEBNext beads',
-    vendor: 'In-house · SOP FSD 75-GN-SM11',
-    source: 'From the lab SOP FSD 75 - GN - SM11 (30-12-2025). The same steps are built into the library prep SOPs that refer to it.',
+    vendor: 'In-house · SOP SM11',
+    source: 'From the lab SOP SM11 (30-12-2025). The same steps are built into the library prep SOPs that refer to it.',
     choices: [
       { key: 'beads', label: 'Beads', question: 'Which beads?', default: 'ampure',
         options: [
@@ -1096,8 +1096,8 @@ window.BENCH_PROTOCOLS = [
     name: 'NEBNext Library Quant for Illumina',
     short: 'SM12 Lib Quant',
     kit: 'NEBNext Library Quant Kit (qPCR)',
-    vendor: 'NEB · QuantStudio 3 · SOP FSD 75-GN-SM12',
-    source: 'From the lab SOP FSD 75 - GN - SM12 (30-12-2025) and the NEBNext Library Quant Kit for Illumina manual.',
+    vendor: 'NEB · QuantStudio 3 · SOP SM12',
+    source: 'From the lab SOP SM12 (30-12-2025) and the NEBNext Library Quant Kit for Illumina manual.',
     maxSamples: 12,
     choices: [
       { key: 'mmPrep', label: 'Master mix', question: 'Is this the first use of the Master Mix tube?', default: 'ready',
@@ -1184,8 +1184,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Re-Amplification of Indexed Illumina Libraries',
     short: 'SM26 Re-amp',
     kit: 'AmpliTaq Gold 360 / NEBNext Q5 · IS5 / IS6',
-    vendor: 'In-house · SOP FSD 75-GN-SM26',
-    source: 'From the lab SOP FSD 75 - GN - SM26 (07-04-2026), with the AmpliTaq Gold 360 and NEBNext Ultra II Q5 Master Mix protocols.',
+    vendor: 'In-house · SOP SM26',
+    source: 'From the lab SOP SM26 (07-04-2026), with the AmpliTaq Gold 360 and NEBNext Ultra II Q5 Master Mix protocols.',
     choices: [
       { key: 'pol', label: 'Polymerase', question: 'Which master mix?', default: 'amplitaq',
         options: [
@@ -1248,8 +1248,8 @@ window.BENCH_PROTOCOLS = [
     name: 'NEBNext Ultra II FS DNA Library Prep',
     short: 'SM04 Ultra II FS',
     kit: 'NEBNext Ultra II FS DNA (half volume)',
-    vendor: 'NEB · SOP FSD 75-GN-SM04',
-    source: 'From the lab SOP FSD 75 - GN - SM04 (30-12-2025), with bead clean-ups from SOP SM11. Can also run on the epMotion 5075 (all but the PCR set-up).',
+    vendor: 'NEB · SOP SM04',
+    source: 'From the lab SOP SM04 (30-12-2025), with bead clean-ups from SOP SM11. Can also run on the epMotion 5075 (all but the PCR set-up).',
     barcodes: NEB_UDI_WELLS,
     barcodeLabel: 'Index well',
     maxSamples: 96,
@@ -1371,8 +1371,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Loading Illumina Flowcell',
     short: 'SM13 NextSeq load',
     kit: 'NextSeq 1000 · P1 / P2 cartridge',
-    vendor: 'Illumina · SOP FSD 75-GN-SM13',
-    source: 'From the lab SOP FSD 75 - GN - SM13 (30-12-2025) and the Illumina NextSeq 1000/2000 reference material. Enter the libraries in the pool as samples; readings are for the pool.',
+    vendor: 'Illumina · SOP SM13',
+    source: 'From the lab SOP SM13 (30-12-2025) and the Illumina NextSeq 1000/2000 reference material. Enter the libraries in the pool as samples; readings are for the pool.',
     choices: [
       { key: 'app', label: 'Application', question: 'WGS or WES?', default: 'wgs',
         options: [
@@ -1466,8 +1466,8 @@ window.BENCH_PROTOCOLS = [
     name: 'MinElute Purification',
     short: 'SM16 MinElute',
     kit: 'QIAGEN MinElute columns · Buffers PB / PE',
-    vendor: 'QIAGEN · SOP FSD 75-GN-SM16',
-    source: 'From the lab SOP FSD 75 - GN - SM16 (30-12-2025) and the QIAGEN MinElute handbook. Use it for the bone lysate from SM02 too.',
+    vendor: 'QIAGEN · SOP SM16',
+    source: 'From the lab SOP SM16 (30-12-2025) and the QIAGEN MinElute handbook. Use it for the bone lysate from SM02 too.',
     params: [
       { key: 'vol', label: 'Sample (lysate) volume', unit: 'µL', value: 50, ask: true, hint: 'Buffer PB is 5× this; e.g. 1000 µL for a bone lysate' },
       { key: 'elute', label: 'Elution volume (0.1X TE)', unit: 'µL', value: 20, ask: true, hint: 'SOP: 10–50 µL' },
@@ -1527,8 +1527,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Illumina Exome Enrichment',
     short: 'SM18 Exome enrich',
     kit: 'Illumina DNA Prep with Exome 2.5 Enrichment',
-    vendor: 'Illumina / Twist · SOP FSD 75-GN-SM18',
-    source: 'From the lab SOP FSD 75 - GN - SM18 (30-12-2025). Continues from SM05 (pre-enriched libraries). One pool per run: enter the pre-enriched libraries as samples (up to 12). Post-PCR room throughout.',
+    vendor: 'Illumina / Twist · SOP SM18',
+    source: 'From the lab SOP SM18 (30-12-2025). Continues from SM05 (pre-enriched libraries). One pool per run: enter the pre-enriched libraries as samples (up to 12). Post-PCR room throughout.',
     maxSamples: 12,
     choices: [
       { key: 'pooling', label: 'Pooling', question: 'Pool by mass or by volume?', default: 'mass',
@@ -1674,8 +1674,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Vacuum Concentration',
     short: 'SM19 Vacuum conc',
     kit: 'Eppendorf Concentrator plus',
-    vendor: 'Eppendorf · SOP FSD 75-GN-SM19',
-    source: 'From the lab SOP FSD 75 - GN - SM19 (06-04-2026) and the Eppendorf Concentrator plus operating manual. The sample dries in its own tube (200 µL PCR tube or 1.5/2 mL tube).',
+    vendor: 'Eppendorf · SOP SM19',
+    source: 'From the lab SOP SM19 (06-04-2026) and the Eppendorf Concentrator plus operating manual. The sample dries in its own tube (200 µL PCR tube or 1.5/2 mL tube).',
     params: [],
     stages: [
       {
@@ -1706,8 +1706,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Pre-Indexing Illumina Library Quantification',
     short: 'SM25 Pre-index qPCR',
     kit: 'Maxima SYBR Green/ROX qPCR Master Mix (2X) · IS7 / IS8',
-    vendor: 'Thermo Scientific · QuantStudio · SOP FSD 75-GN-SM25',
-    source: 'From the lab SOP FSD 75 - GN - SM25 (06-04-2026) and the Maxima SYBR Green/ROX qPCR Master Mix protocol.',
+    vendor: 'Thermo Scientific · QuantStudio · SOP SM25',
+    source: 'From the lab SOP SM25 (06-04-2026) and the Maxima SYBR Green/ROX qPCR Master Mix protocol.',
     maxSamples: 31,
     params: [
       { key: 'overage', label: 'Extra master mix', unit: '%', value: 0, hint: 'the SOP already makes 4 reactions per sample for a triplicate (1 spare)' }
@@ -1770,8 +1770,8 @@ window.BENCH_PROTOCOLS = [
     name: 'MinION Loading',
     short: 'SM14 MinION load',
     kit: 'MinION flow cell on GridION · FCF / FCT / SB / LIB',
-    vendor: 'Oxford Nanopore · SOP FSD 75-GN-SM14',
-    source: 'From the lab SOP FSD 75 - GN - SM14 (30-12-2025) and the ONT SQK-LSK114 / SQK-NBD114.24 protocols. One sample here = one library on its own flow cell (e.g. the 12 µL library from SM06 or SM07).',
+    vendor: 'Oxford Nanopore · SOP SM14',
+    source: 'From the lab SOP SM14 (30-12-2025) and the ONT SQK-LSK114 / SQK-NBD114.24 protocols. One sample here = one library on its own flow cell (e.g. the 12 µL library from SM06 or SM07).',
     params: [
       { key: 'overage', label: 'Extra reagent', unit: '%', value: 0 }
     ],
@@ -1836,8 +1836,8 @@ window.BENCH_PROTOCOLS = [
     name: 'Twist SNP Capture',
     short: 'SM15 Twist capture',
     kit: 'Twist Ancient Human DNA panel (1.4M SNPs) · Hybridization and Wash Kit',
-    vendor: 'Twist Bioscience · SOP FSD 75-GN-SM15',
-    source: 'From the lab SOP FSD 75 - GN - SM15 (30-12-2025) and the Twist Ancient Human DNA Target Enrichment Standard Hybridization Protocol. Two days, 16 h hybridisation. One capture per run: enter the indexed libraries in the pool as samples.',
+    vendor: 'Twist Bioscience · SOP SM15',
+    source: 'From the lab SOP SM15 (30-12-2025) and the Twist Ancient Human DNA Target Enrichment Standard Hybridization Protocol. Two days, 16 h hybridisation. One capture per run: enter the indexed libraries in the pool as samples.',
     choices: [
       { key: 'mito', label: 'Mito panel', question: 'Add the Twist High Concentration Mitochondrial Panel?', default: 'no',
         options: [
