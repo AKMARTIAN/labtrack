@@ -177,8 +177,10 @@
     footer a { white-space: nowrap; }
     .ver { font-weight: 700; color: var(--muted); text-decoration: none; white-space: nowrap; }
     .ver:hover { text-decoration: underline; }
+    .bench-btn { text-decoration: none; display: inline-flex; align-items: center; }
     .help-btn { font-weight: 800; color: var(--cyan); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
     @media (max-width: 399px) { .brand .cursor { display: none; } }
+    @media (max-width: 479px) { .brand .name { display: none; } } /* room for the bench button on phones: the logo stays */
     @media (max-width: 399px) { .hide-xs { display: none; } .top-actions { gap: 4px; } .top-actions .btn { padding: 0 9px; } }
     .icon-btn { width: 36px; padding: 0 !important; font-size: 15px; }
     @media (max-width: 639px) { .hide-sm { display: none; } }
@@ -601,6 +603,7 @@
         <img class="brand-logo" src="assets/icon.svg" width="28" height="28" alt="" aria-hidden="true" /><span class="path hide-xs">~/lab</span><span class="c-green brand-dollar">$</span><span class="name">labtrack</span><span class="cursor" aria-hidden="true">▊</span>
       </div>
       <div class="top-actions">
+        <a href="runner/" id="btnBench" class="btn bench-btn" title="LabTrack Bench: walk through a lab protocol step by step" aria-label="Open LabTrack Bench"><span class="k c-violet">▤</span><span class="hide-xs"> bench</span></a>
         <a href="help.html" id="btnHelp" class="btn icon-btn help-btn" title="How to use LabTrack" aria-label="Help: how to use LabTrack">?</a>
         <button id="btnTheme" type="button" class="btn icon-btn" title="Switch to dark mode" aria-label="Switch to dark mode">☾</button>
         <button type="button" id="btnOpen" class="btn" title="Continue a run, or add results from an instrument"><span class="k c-cyan">↑</span> open</button>
@@ -732,7 +735,7 @@
   </main>
 
   <footer class="no-print">
-    <span class="c-dim">//</span> saved on this device only · <a href="help.html">help</a> · <a href="https://github.com/AKMARTIAN/labtrack" target="_blank" rel="noopener">about labtrack</a> · <a id="appVersion" class="ver" href="https://github.com/AKMARTIAN/labtrack/releases/tag/v3.21.0" target="_blank" rel="noopener" title="What's new in this version">v3.21.0</a><!-- keep in step with CACHE in sw.js -->
+    <span class="c-dim">//</span> saved on this device only · <a href="help.html">help</a> · <a href="https://github.com/AKMARTIAN/labtrack" target="_blank" rel="noopener">about labtrack</a> · <a id="appVersion" class="ver" href="https://github.com/AKMARTIAN/labtrack/releases/tag/v3.22.0" target="_blank" rel="noopener" title="What's new in this version">v3.22.0</a><!-- keep in step with CACHE in sw.js -->
   </footer>
 
   <!-- Record types -->

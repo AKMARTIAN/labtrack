@@ -51,6 +51,9 @@
     .top-row { display: flex; align-items: center; gap: 10px; padding: 10px 16px; max-width: 1200px; margin: 0 auto; }
     .brand { font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; color: var(--text); }
     .brand span { color: var(--cyan); font-weight: 500; }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:hover { text-decoration: underline; }
+    .brand .b-back { display: none; }
     .run-info { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
     .run-info b { color: var(--text); }
     .top-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
@@ -86,7 +89,10 @@
       .nav-foot { display: none; }
     }
     @media (max-width: 520px) {
-      .brand, .run-info, .top-actions .wide { display: none; }
+      .run-info, .top-actions .wide, .brand .b-home { display: none; }
+      .brand .b-back { display: inline; }
+      .top-row:has(.top-actions .btn:nth-child(3)) .brand { display: none; } /* inside a run: ◂ runs leads back, and LabTrack is linked there */
+      .brand { font-size: 14px; }
       .top-actions .btn { padding: 6px 8px; }
       .top-actions { margin-left: auto; }
       html { scroll-padding-top: 130px; }
@@ -283,7 +289,7 @@
 <body>
   <header class="top">
     <div class="top-row">
-      <a class="brand" href="./">LabTrack <span>bench</span></a>
+      <span class="brand"><a href="../" title="Back to LabTrack"><span class="b-back">‹ </span>LabTrack</a><a class="b-home" href="./" title="Bench home"> <span>bench</span></a></span>
       <div class="run-info" id="runInfo"></div>
       <div class="top-actions" id="topActions"></div>
     </div>

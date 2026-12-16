@@ -2,6 +2,12 @@
 
 All notable changes to LabTrack are documented here. This project uses [Semantic Versioning](https://semver.org/).
 
+## [3.22.0] - 2026-12-16
+
+### Added
+- **LabTrack Bench** (tap **▤ bench** at the top): walk through a lab protocol step by step, with tick-off steps, timers, calculators (bead ratios, master mixes, normalisation, loading), a distinct label for every tube and a sample key. Export the results as a CSV and open it in LabTrack with **↑ open → continue a run**.
+- **Lab protocol presets** generated from the Bench protocols. They replace the general NEB Ultra II, ONT Ligation and ONT Native Barcoding presets.
+
 ## [3.21.0] - 2026-11-25
 
 ### Added
